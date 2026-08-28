@@ -32,8 +32,8 @@ if(!reduced){
 
   gsap.fromTo('.orb-composite',{scale:.18,autoAlpha:1,rotation:-25},{scale:1.15,autoAlpha:1,rotation:25,ease:'none',scrollTrigger:{trigger:'.orb-stage',start:'top 88%',end:'center center',scrub:1,invalidateOnRefresh:true}});
   gsap.fromTo('.orb-composite',{scale:1.15,autoAlpha:1,rotation:25},{scale:3.2,autoAlpha:0,rotation:85,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.orb-stage',start:'center center',end:'bottom 20%',scrub:1,invalidateOnRefresh:true}});
-  gsap.fromTo('.wave-field',{autoAlpha:0},{autoAlpha:1,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.orb-stage',start:'center center',end:'bottom 35%',scrub:1}});
-  gsap.to('.wave-field img',{xPercent:2,yPercent:-2,scale:1.04,duration:5,ease:'sine.inOut',repeat:-1,yoyo:true});
+  gsap.fromTo('.products-wave',{autoAlpha:0,y:80},{autoAlpha:1,y:0,duration:1.2,ease:'power2.out',scrollTrigger:{trigger:'.product-grid',start:'bottom 88%',toggleActions:'play none none reverse'}});
+  gsap.to('.products-wave img',{xPercent:1.2,yPercent:-1,scale:1.015,duration:6,ease:'sine.inOut',repeat:-1,yoyo:true});
 
   gsap.from('#products .section-title',{autoAlpha:0,y:90,duration:1.1,scrollTrigger:{trigger:'#products',start:'top 78%',toggleActions:'play none none reverse'}});
   gsap.from('.product-card',{autoAlpha:0,y:120,rotationY:8,duration:1.1,stagger:.18,ease:'power3.out',scrollTrigger:{trigger:'.product-grid',start:'top 78%',toggleActions:'play none none reverse'}});

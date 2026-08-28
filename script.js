@@ -32,11 +32,9 @@ if(!reduced){
 
   gsap.timeline({scrollTrigger:{trigger:'.orb-stage',start:'top 92%',end:'bottom 18%',scrub:1.1,invalidateOnRefresh:true}})
     .fromTo('.orb-composite',{y:'-32vh',scale:.14,autoAlpha:0,rotation:-30},{y:'10vh',scale:1.05,autoAlpha:1,rotation:20,ease:'power1.out',duration:.48})
-    .to('.orb-composite',{y:'48vh',scale:3.7,autoAlpha:0,rotation:82,ease:'power2.in',duration:.42})
-    .fromTo('.orb-morph-wave',{autoAlpha:0,y:180,scaleY:.3},{autoAlpha:1,y:0,scaleY:1,ease:'power2.out',duration:.34},'<.18');
+    .to('.orb-composite',{y:'48vh',scale:3.7,autoAlpha:0,rotation:82,ease:'power2.in',duration:.42});
   gsap.fromTo('.products-wave',{autoAlpha:0,y:80},{autoAlpha:1,y:0,duration:1.2,ease:'power2.out',scrollTrigger:{trigger:'.product-grid',start:'bottom 88%',toggleActions:'play none none reverse'}});
-  gsap.to('.products-wave img',{xPercent:1.2,yPercent:-1,scale:1.015,duration:6,ease:'sine.inOut',repeat:-1,yoyo:true});
-  gsap.to('.orb-morph-wave>img',{xPercent:-1.2,yPercent:-1.5,scale:1.025,duration:5.5,ease:'sine.inOut',repeat:-1,yoyo:true});
+  gsap.to('.products-wave>img',{xPercent:1.8,yPercent:-1.4,scaleX:1.035,scaleY:1.025,skewX:.8,duration:6.2,ease:'sine.inOut',repeat:-1,yoyo:true});
   gsap.utils.toArray('.wave-lights i').forEach((light,i)=>gsap.to(light,{x:35+(i%3)*24,y:-24-(i%4)*13,scale:1.8+(i%2)*.7,opacity:.95,duration:2.2+(i%4)*.55,delay:i*.18,ease:'sine.inOut',repeat:-1,yoyo:true}));
 
   gsap.from('#products .section-title',{autoAlpha:0,y:90,duration:1.1,scrollTrigger:{trigger:'#products',start:'top 78%',toggleActions:'play none none reverse'}});

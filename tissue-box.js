@@ -1,5 +1,7 @@
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const digitalFont=document.createElement('link');digitalFont.rel='stylesheet';digitalFont.href='https://fonts.cdnfonts.com/css/digital-numbers';document.head.appendChild(digitalFont);
 const runtimeStyle=document.createElement('style');runtimeStyle.textContent=`
+.sold-display{position:relative;width:min(560px,100%);padding:26px 28px 24px;margin-bottom:34px}.sold-display:before,.sold-display:after{content:"";position:absolute;width:78px;height:58px;pointer-events:none}.sold-display:before{left:0;top:0;border-left:2px solid #fff;border-top:2px solid #fff}.sold-display:after{right:0;bottom:0;border-right:2px solid #fff;border-bottom:2px solid #fff}.sold-label{position:relative;display:block!important;padding:0 0 24px!important;border:0!important}.sold-label:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:#777}.counter{margin:34px 0 4px!important;font-family:"Digital Numbers","Share Tech Mono",monospace!important;font-weight:400!important;letter-spacing:.035em!important}.hero-copy .buy{margin-left:28px}
 .box-object{width:min(520px,98%)!important;aspect-ratio:1;animation:none!important;filter:drop-shadow(0 0 18px rgba(170,240,255,.42)) drop-shadow(0 30px 34px #000)!important}
 #tissue-box-3d{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s;filter:drop-shadow(0 0 13px rgba(205,248,255,.38))}
 #tissue-box-3d.ready{opacity:1}.box-fallback[hidden]{display:none}
@@ -7,7 +9,8 @@ const runtimeStyle=document.createElement('style');runtimeStyle.textContent=`
 .tissue-name{left:20px!important;top:205px!important}.team-name{right:75px!important;top:78px!important}.sale-name{right:2px!important;top:190px!important}.treasury-name{right:10px!important;bottom:126px!important}.private-name{left:485px!important;bottom:18px!important}.community-name{left:78px!important;bottom:34px!important}
 .tissue-name:before{left:82px!important;width:90px!important}.team-name:before{right:48px!important;width:64px!important}.sale-name:before{right:94px!important;width:72px!important}.treasury-name:before{right:67px!important;width:75px!important}.private-name:before{right:78px!important;width:72px!important}.community-name:before{left:83px!important;width:80px!important}
 .chart-main{left:62px!important;top:182px!important}.team-percent{right:82px!important;top:75px!important}.sale-percent{right:35px!important;top:182px!important}.treasury-percent{right:58px!important;bottom:102px!important}.private-percent{left:226px!important;bottom:28px!important}.community-percent{left:110px!important;bottom:48px!important}
-@media(max-width:760px){.box-object{width:min(390px,100%)!important}.chart-board{transform:scale(.72)!important;transform-origin:top left!important;width:820px!important;margin-left:0!important;margin-bottom:-120px!important}.tokenomics-ui{overflow-x:auto!important}}
+.chart-name:before{display:none!important}.chart-leaders{position:absolute;z-index:0;inset:0;width:820px;height:560px;overflow:visible;pointer-events:none}.chart-leaders path{fill:none;stroke:#777;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.chart-board .chart,.chart-name{z-index:1}
+@media(max-width:760px){.sold-display{padding:22px 18px 20px}.sold-display:before,.sold-display:after{width:55px;height:45px}.sold-label{font-size:22px!important}.counter{font-size:70px!important}.hero-copy .buy{margin-left:18px}.box-object{width:min(390px,100%)!important}.chart-board{transform:scale(.72)!important;transform-origin:top left!important;width:820px!important;margin-left:0!important;margin-bottom:-120px!important}.tokenomics-ui{overflow-x:auto!important}}
 `;document.head.appendChild(runtimeStyle);
 const tokenChart=document.querySelector('.chart');
 if(tokenChart)tokenChart.style.background='conic-gradient(from 198deg,#fff 0 40%,#bbb 40% 60%,#777 60% 70%,#4a4a4a 70% 87%,#303030 87% 90%,#181818 90% 100%)';
@@ -20,20 +23,21 @@ async function initTissueBox3D(){
     const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100),renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;camera.position.set(5.6,4.1,7.2);camera.lookAt(0,.35,0);
     const group=new THREE.Group();scene.add(group);
-    const bodyMat=new THREE.MeshPhysicalMaterial({color:0x080a0d,metalness:.92,roughness:.2,clearcoat:1,clearcoatRoughness:.12});
+    const bodyMat=new THREE.MeshPhysicalMaterial({color:0x505860,metalness:1,roughness:.26,clearcoat:.82,clearcoatRoughness:.18,emissive:0x10171b,emissiveIntensity:.18});
     const body=new THREE.Mesh(new THREE.BoxGeometry(3.6,3.15,3.6,5,5,5),bodyMat);body.position.y=-.2;group.add(body);
     const edgeGeo=new THREE.EdgesGeometry(body.geometry,18),edgeMat=new THREE.LineBasicMaterial({color:0xeafcff,transparent:true,opacity:.95});const edges=new THREE.LineSegments(edgeGeo,edgeMat);edges.position.copy(body.position);group.add(edges);
-    const panelMat=new THREE.MeshPhysicalMaterial({color:0x11161b,metalness:.96,roughness:.16,clearcoat:1,emissive:0x101b20,emissiveIntensity:.32});
+    const panelMat=new THREE.MeshPhysicalMaterial({color:0x05070a,metalness:.94,roughness:.13,clearcoat:1,clearcoatRoughness:.08,emissive:0x071116,emissiveIntensity:.42});
     [[0,-.18,1.825,2.55,2.15,.07],[0,-.18,-1.825,2.55,2.15,.07],[1.825,-.18,0,.07,2.15,2.55],[-1.825,-.18,0,.07,2.15,2.55]].forEach(([x,y,z,w,h,d])=>{const panel=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),panelMat);panel.position.set(x,y,z);group.add(panel);const outline=new THREE.LineSegments(new THREE.EdgesGeometry(panel.geometry),new THREE.LineBasicMaterial({color:0x8fe9f5,transparent:true,opacity:.42}));outline.position.copy(panel.position);group.add(outline)});
-    const railMat=new THREE.MeshPhysicalMaterial({color:0xbdd5d9,metalness:1,roughness:.12,emissive:0x65cde0,emissiveIntensity:.85});
+    const railMat=new THREE.MeshPhysicalMaterial({color:0xe5edf0,metalness:1,roughness:.1,clearcoat:1,emissive:0x7bd8e8,emissiveIntensity:.58});
     [-1,1].forEach(x=>[-1,1].forEach(z=>{const rail=new THREE.Mesh(new THREE.BoxGeometry(.16,3.2,.16),railMat);rail.position.set(x*1.69,-.2,z*1.69);group.add(rail)}));
-    const top=new THREE.Mesh(new THREE.BoxGeometry(2.2,.18,1.1),new THREE.MeshPhysicalMaterial({color:0x161b20,metalness:1,roughness:.15,emissive:0x29343a,emissiveIntensity:.7}));top.position.y=1.47;group.add(top);group.add(new THREE.LineSegments(new THREE.EdgesGeometry(top.geometry),edgeMat).translateY(1.47));
+    [-1.65,1.25].forEach(y=>{[-1,1].forEach(z=>{const bar=new THREE.Mesh(new THREE.BoxGeometry(3.42,.14,.14),railMat);bar.position.set(0,y,z*1.69);group.add(bar)});[-1,1].forEach(x=>{const bar=new THREE.Mesh(new THREE.BoxGeometry(.14,.14,3.42),railMat);bar.position.set(x*1.69,y,0);group.add(bar)})});
+    const top=new THREE.Mesh(new THREE.BoxGeometry(2.2,.18,1.1),new THREE.MeshPhysicalMaterial({color:0xb9c2c7,metalness:1,roughness:.14,clearcoat:1,emissive:0x33464d,emissiveIntensity:.34}));top.position.y=1.47;group.add(top);group.add(new THREE.LineSegments(new THREE.EdgesGeometry(top.geometry),edgeMat).translateY(1.47));
     const tissueMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.32,side:THREE.DoubleSide,emissive:0xffffff,emissiveIntensity:.06});
     for(let i=0;i<7;i++){const shape=new THREE.Shape();shape.moveTo(-.18,0);shape.bezierCurveTo(-.55,.75,-.7,1.35,-.34,2.2);shape.bezierCurveTo(-.08,2.55,.16,2.46,.28,2.12);shape.bezierCurveTo(.5,1.28,.42,.62,.18,0);const tissue=new THREE.Mesh(new THREE.ShapeGeometry(shape,10),tissueMat);tissue.position.set(0,1.48,0);tissue.rotation.y=i*Math.PI/7;tissue.rotation.z=(i-3)*.035;group.add(tissue)}
-    const floorGlow=new THREE.PointLight(0xc8f7ff,28,11,2);floorGlow.position.set(0,-2.2,1);scene.add(floorGlow);const key=new THREE.PointLight(0xffffff,48,16,2);key.position.set(4,5,5);scene.add(key);const rim=new THREE.PointLight(0x77d9ee,34,14,2);rim.position.set(-5,1,-4);scene.add(rim);scene.add(new THREE.AmbientLight(0x7b8790,1.7));
+    const floorGlow=new THREE.PointLight(0xc8f7ff,28,11,2);floorGlow.position.set(0,-2.2,1);scene.add(floorGlow);const key=new THREE.PointLight(0xffffff,58,16,2);key.position.set(4,5,5);scene.add(key);const fill=new THREE.PointLight(0xdde9ee,34,14,2);fill.position.set(-4,3,4);scene.add(fill);const rim=new THREE.PointLight(0x77d9ee,34,14,2);rim.position.set(-5,1,-4);scene.add(rim);scene.add(new THREE.AmbientLight(0xaab5bd,2.4));
     function resize(){const rect=canvas.getBoundingClientRect(),w=Math.max(1,Math.round(rect.width)),h=Math.max(1,Math.round(rect.height));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}resize();addEventListener('resize',resize,{passive:true});
     fallback.hidden=true;canvas.classList.add('ready');const clock=new THREE.Clock();
-    function render(){const t=clock.getElapsedTime();group.rotation.y=reducedMotion?.55:t*.28;group.rotation.x=Math.sin(t*.7)*.045;group.position.y=Math.sin(t*.9)*.12;edgeMat.opacity=.72+Math.sin(t*1.7)*.22;renderer.render(scene,camera);requestAnimationFrame(render)}render();
+    function render(){const t=clock.getElapsedTime();group.rotation.y=reducedMotion?.55:t*.28;group.rotation.x=Math.sin(t*.7)*.045;group.position.y=Math.sin(t*.82)*.24;edgeMat.opacity=.68+Math.sin(t*1.45)*.26;floorGlow.intensity=25+Math.sin(t*1.25)*9;rim.intensity=31+Math.sin(t*1.05)*8;renderer.render(scene,camera);requestAnimationFrame(render)}render();
   }catch(error){canvas.hidden=true;fallback.hidden=false}
 }
 initTissueBox3D();
@@ -62,6 +66,7 @@ if(!reducedMotion){
   gsap.set('.chart',{scale:.001,clipPath:'circle(0% at 50% 50%)'});
   gsap.to('.chart',{scale:1,clipPath:'circle(75% at 50% 50%)',duration:1.8,ease:'power3.out',scrollTrigger:{trigger:'.tokenomics',start:'top 78%',once:true}});
   gsap.from('.price-grid',{clipPath:'inset(0 100% 0 0)',duration:1.5,ease:'power2.inOut',scrollTrigger:{trigger:'.price-grid',start:'top 82%'}});
+  gsap.utils.toArray('.chart-leaders path').forEach((path,index)=>{const length=path.getTotalLength();gsap.set(path,{strokeDasharray:length,strokeDashoffset:length});gsap.to(path,{strokeDashoffset:0,duration:.75,delay:index*.1,ease:'power2.out',scrollTrigger:{trigger:'.tokenomics-ui',start:'top 76%',once:true}})});
 }else{
   document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1;el.style.transform='none'});
   document.querySelector('.chart').style.transform='scale(1)';

@@ -1,8 +1,14 @@
 gsap.registerPlugin(ScrollTrigger);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const header=document.querySelector('.site-header'),menu=document.querySelector('.menu-toggle');
-menu.onclick=()=>{const open=header.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};
-document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>header.classList.remove('open'));
+function setMenu(open){
+  header.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+  menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+}
+menu.onclick=()=>setMenu(!header.classList.contains('open'));
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>setMenu(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
 function particleLogo(){
   const canvas=document.querySelector('#logo-particles'),image=document.querySelector('#hero-mark-source'),ctx=canvas.getContext('2d'),parts=[],pointer={x:-9999,y:-9999};

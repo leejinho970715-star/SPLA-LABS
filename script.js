@@ -9,7 +9,12 @@ function particleLogo(){
   function build(){
     const dpr=Math.min(devicePixelRatio,2),r=canvas.getBoundingClientRect();canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);parts.length=0;
     const w=Math.min(r.width*.5,820),h=w*.56,x0=r.width*.53-w/2,y0=Math.max(105,r.height*.09),s=document.createElement('canvas');s.width=320;s.height=180;
-    const sc=s.getContext('2d'),nw=image.naturalWidth,nh=image.naturalHeight;sc.drawImage(image,nw*.27,nh*.12,nw*.36,nh*.4,0,0,s.width,s.height);const px=sc.getImageData(0,0,s.width,s.height).data;
+    const sc=s.getContext('2d'),nw=image.naturalWidth,nh=image.naturalHeight,scan=document.createElement('canvas');scan.width=480;scan.height=Math.round(480*nh/nw);
+    const scanCtx=scan.getContext('2d');scanCtx.drawImage(image,0,0,scan.width,scan.height);const source=scanCtx.getImageData(0,0,scan.width,scan.height).data;
+    let minX=scan.width,minY=scan.height,maxX=0,maxY=0;
+    for(let sy=0;sy<scan.height;sy++)for(let sx=0;sx<scan.width;sx++){const si=(sy*scan.width+sx)*4;if(source[si+2]>95&&source[si+1]>65&&source[si+2]>source[si]){minX=Math.min(minX,sx);minY=Math.min(minY,sy);maxX=Math.max(maxX,sx);maxY=Math.max(maxY,sy)}}
+    const pad=8,cropX=Math.max(0,minX-pad),cropY=Math.max(0,minY-pad),cropW=Math.min(scan.width-cropX,maxX-minX+pad*2),cropH=Math.min(scan.height-cropY,maxY-minY+pad*2);
+    sc.drawImage(scan,cropX,cropY,cropW,cropH,0,0,s.width,s.height);const px=sc.getImageData(0,0,s.width,s.height).data;
     for(let y=0;y<s.height;y+=3)for(let x=0;x<s.width;x+=3){const i=(y*s.width+x)*4;if(px[i+3]>100&&px[i+1]>80){const ox=x0+x/s.width*w,oy=y0+y/s.height*h;parts.push({x:ox,y:oy,ox,oy,vx:0,vy:0,r:Math.random()*1.5+.7})}}
   }
   function draw(t){const r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);parts.forEach((p,i)=>{const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy),radius=180;if(d<radius){const f=(radius-d)/radius;p.vx+=(dx/d||0)*f*3;p.vy+=(dy/d||0)*f*3}p.vx+=(p.ox-p.x)*.03;p.vy+=(p.oy-p.y)*.03+Math.sin(t*.002+i*.07)*.003;p.vx*=.88;p.vy*=.88;p.x+=p.vx;p.y+=p.vy;ctx.fillStyle=`rgba(0,190,235,${.68+Math.sin(t*.003+i)*.2})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}

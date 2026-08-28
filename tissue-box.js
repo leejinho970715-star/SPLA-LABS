@@ -11,6 +11,7 @@ const runtimeStyle=document.createElement('style');runtimeStyle.textContent=`
 .tissue-name{left:20px!important;top:242px!important}.team-name{right:75px!important;top:58px!important}.sale-name{right:-14px!important;top:182px!important}.treasury-name{right:10px!important;bottom:148px!important}.private-name{left:505px!important;bottom:32px!important}.community-name{left:78px!important;bottom:53px!important}
 .tissue-name:before{left:82px!important;width:90px!important}.team-name:before{right:48px!important;width:64px!important}.sale-name:before{right:94px!important;width:72px!important}.treasury-name:before{right:67px!important;width:75px!important}.private-name:before{right:78px!important;width:72px!important}.community-name:before{left:83px!important;width:80px!important}
 .chart-main{left:62px!important;top:182px!important}.team-percent{right:82px!important;top:75px!important}.sale-percent{right:35px!important;top:182px!important}.treasury-percent{right:58px!important;bottom:102px!important}.private-percent{left:226px!important;bottom:28px!important}.community-percent{left:110px!important;bottom:48px!important}
+.chart-percent{font-size:18px!important;font-weight:500!important}.chart-main b{font-size:26px!important}
 .chart-name:before{display:none!important}.chart-leaders{position:absolute;z-index:0;inset:0;width:820px;height:560px;overflow:visible;pointer-events:none}.chart-leaders path{fill:none;stroke:#777;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.chart-board .chart,.chart-name{z-index:1}
 @media(max-width:760px){.sold-display{padding:0!important;margin-bottom:52px!important}.sold-label{font-size:22px!important}.counter{font-size:70px!important}.hero-copy .buy{margin:0 0 32px!important}.box-object{width:min(390px,100%)!important}.chart-board{transform:scale(.72)!important;transform-origin:top left!important;width:820px!important;margin-left:0!important;margin-bottom:-120px!important}.tokenomics-ui{overflow-x:auto!important}}
 `;document.head.appendChild(runtimeStyle);
@@ -45,7 +46,7 @@ async function initTissueBox3D(){
 initTissueBox3D();
 
 const heroCounter=document.querySelector('.counter');
-if(heroCounter&&!reducedMotion){const sold={value:0};gsap.to(sold,{value:3001,duration:2.4,ease:'power3.out',delay:.25,onUpdate:()=>{heroCounter.textContent=String(Math.round(sold.value)).padStart(5,'0')}})}
+if(heroCounter&&!reducedMotion){const sold={value:0};gsap.to(sold,{value:3007,duration:2.4,ease:'power3.out',delay:.25,onUpdate:()=>{heroCounter.textContent=String(Math.round(sold.value)).padStart(5,'0')}})}
 
 function countTo(element,duration=1.8){
   const source=element.dataset.value||element.textContent;

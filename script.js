@@ -48,7 +48,7 @@ if(!reduced&&typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined'){
   gsap.utils.toArray('.token-row').forEach((row,i)=>gsap.from(row.children,{autoAlpha:0,x:(n)=>n?90:-90,duration:1.1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:row,start:'top 78%',toggleActions:'play none none reverse'}}));
   gsap.from('#backers h2',{autoAlpha:0,y:65,duration:1,scrollTrigger:{trigger:'#backers',start:'top 82%'}});
   gsap.to('.backer-track',{xPercent:-50,duration:28,ease:'sine.inOut',repeat:-1,yoyo:true});
-  gsap.utils.toArray('.decor-star').forEach((star,i)=>gsap.to(star,{rotation:i?180:-180,y:110,duration:7+i,repeat:-1,yoyo:true,ease:'sine.inOut'}));
+  gsap.utils.toArray('.decor-star').forEach((star,i)=>gsap.to(star,{rotation:i?180:-180,y:()=>Math.max(220,document.querySelector('#about').offsetHeight*.72),ease:'none',scrollTrigger:{trigger:'#about',start:'top 82%',end:'bottom 18%',scrub:1.1}}));
 }
 
 const todlMore=document.querySelector('#products .product-card footer a');

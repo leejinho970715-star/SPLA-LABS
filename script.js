@@ -1,3 +1,39 @@
-gsap.registerPlugin(ScrollTrigger);const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const header=document.querySelector('.site-header'),menu=document.querySelector('.menu-toggle');menu.onclick=()=>{const open=header.classList.toggle('open');menu.setAttribute('aria-expanded',open)};document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>header.classList.remove('open'));
-function particleLogo(){const canvas=document.querySelector('#logo-particles'),image=document.querySelector('#hero-mark-source'),ctx=canvas.getContext('2d'),parts=[],pointer={x:-9999,y:-9999};function build(){const dpr=Math.min(devicePixelRatio,2),r=canvas.getBoundingClientRect();canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);parts.length=0;const w=Math.min(r.width*.31,560),h=w*.58,x0=r.width*.51-w/2,y0=r.height*.17,s=document.createElement('canvas');s.width=280;s.height=170;const sc=s.getContext('2d');sc.drawImage(image,0,0,s.width,s.height);const px=sc.getImageData(0,0,s.width,s.height).data;for(let y=0;y<s.height;y+=3)for(let x=0;x<s.width;x+=3){let i=(y*s.width+x)*4;if(px[i+3]>60&&px[i]+px[i+1]+px[i+2]>80){const ox=x0+x/s.width*w,oy=y0+y/s.height*h;parts.push({x:ox,y:oy,ox,oy,vx:0,vy:0,r:Math.random()*1.3+.6})}}}function draw(t){const r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);parts.forEach((p,i)=>{const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy),radius=145;if(d<radius){const f=(radius-d)/radius;p.vx+=(dx/d||0)*f*2.3;p.vy+=(dy/d||0)*f*2.3}p.vx+=(p.ox-p.x)*.035;p.vy+=(p.oy-p.y)*.035+Math.sin(t*.002+i*.08)*.002;p.vx*=.88;p.vy*=.88;p.x+=p.vx;p.y+=p.vy;ctx.fillStyle=`rgba(0,190,235,${.58+Math.sin(t*.003+i)*.25})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}canvas.onpointermove=e=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top};canvas.onpointerleave=()=>pointer.x=pointer.y=-9999;image.complete?build():image.onload=build;addEventListener('resize',build);requestAnimationFrame(draw)}particleLogo();
-if(!reduced){gsap.utils.toArray('.reveal').forEach(el=>gsap.fromTo(el,{autoAlpha:0,y:70},{autoAlpha:1,y:0,duration:1.05,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 84%',once:true}}));gsap.timeline({scrollTrigger:{trigger:'.orb-stage',start:'top top',end:'bottom bottom',scrub:1.2,pin:'.orb-wrap'}}).fromTo('.orb',{scale:.16,rotation:-20},{scale:1.2,rotation:35,ease:'power2.inOut',duration:.7}).to('.orb',{scale:4.8,autoAlpha:0,ease:'power3.in',duration:.3},'>-.05').to('.wave-field',{autoAlpha:1,duration:.2},'<');gsap.to('.wave-field img',{xPercent:2,yPercent:-2,scale:1.04,duration:5,ease:'sine.inOut',repeat:-1,yoyo:true});gsap.to('#scroll-star',{y:innerHeight*.58,rotation:260,ease:'none',scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:.8}});gsap.utils.toArray('.decor-star').forEach((star,i)=>gsap.to(star,{rotation:i?180:-180,y:120,duration:7+i,repeat:-1,yoyo:true,ease:'sine.inOut'}))}
+gsap.registerPlugin(ScrollTrigger);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const header=document.querySelector('.site-header'),menu=document.querySelector('.menu-toggle');
+menu.onclick=()=>{const open=header.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>header.classList.remove('open'));
+
+function particleLogo(){
+  const canvas=document.querySelector('#logo-particles'),image=document.querySelector('#hero-mark-source'),ctx=canvas.getContext('2d'),parts=[],pointer={x:-9999,y:-9999};
+  function build(){
+    const dpr=Math.min(devicePixelRatio,2),r=canvas.getBoundingClientRect();canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);parts.length=0;
+    const w=Math.min(r.width*.5,820),h=w*.56,x0=r.width*.53-w/2,y0=Math.max(105,r.height*.09),s=document.createElement('canvas');s.width=320;s.height=180;
+    const sc=s.getContext('2d'),nw=image.naturalWidth,nh=image.naturalHeight;sc.drawImage(image,nw*.27,nh*.12,nw*.36,nh*.4,0,0,s.width,s.height);const px=sc.getImageData(0,0,s.width,s.height).data;
+    for(let y=0;y<s.height;y+=3)for(let x=0;x<s.width;x+=3){const i=(y*s.width+x)*4;if(px[i+3]>100&&px[i+1]>80){const ox=x0+x/s.width*w,oy=y0+y/s.height*h;parts.push({x:ox,y:oy,ox,oy,vx:0,vy:0,r:Math.random()*1.5+.7})}}
+  }
+  function draw(t){const r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);parts.forEach((p,i)=>{const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy),radius=180;if(d<radius){const f=(radius-d)/radius;p.vx+=(dx/d||0)*f*3;p.vy+=(dy/d||0)*f*3}p.vx+=(p.ox-p.x)*.03;p.vy+=(p.oy-p.y)*.03+Math.sin(t*.002+i*.07)*.003;p.vx*=.88;p.vy*=.88;p.x+=p.vx;p.y+=p.vy;ctx.fillStyle=`rgba(0,190,235,${.68+Math.sin(t*.003+i)*.2})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}
+  canvas.onpointermove=e=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top};canvas.onpointerleave=()=>pointer.x=pointer.y=-9999;image.complete?build():image.onload=build;addEventListener('resize',build);requestAnimationFrame(draw);
+}
+particleLogo();
+
+if(!reduced){
+  gsap.from('.hero-copy',{autoAlpha:0,y:50,duration:1.2,delay:.25,ease:'power3.out'});
+  gsap.from('.site-header',{autoAlpha:0,y:-30,duration:1,delay:.1});
+  gsap.from('.section-title h2',{autoAlpha:0,x:-90,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'#about',start:'top 76%'}});
+  gsap.from('.section-title',{scaleX:.1,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#about',start:'top 78%'}});
+  gsap.utils.toArray('.about-row').forEach((row,i)=>gsap.from(row.children,{autoAlpha:0,y:70,duration:1,stagger:.14,ease:'power3.out',scrollTrigger:{trigger:row,start:'top 78%',toggleActions:'play none none reverse'}}));
+  gsap.to('.about-scroll-star',{y:()=>Math.max(300,document.querySelector('#about').offsetHeight-250),rotation:280,ease:'none',scrollTrigger:{trigger:'#about',start:'top 70%',end:'bottom 30%',scrub:.8}});
+
+  gsap.fromTo('.orb-composite',{scale:.18,autoAlpha:1,rotation:-25},{scale:1.15,autoAlpha:1,rotation:25,ease:'none',scrollTrigger:{trigger:'.orb-stage',start:'top 88%',end:'center center',scrub:1,invalidateOnRefresh:true}});
+  gsap.fromTo('.orb-composite',{scale:1.15,autoAlpha:1,rotation:25},{scale:3.2,autoAlpha:0,rotation:85,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.orb-stage',start:'center center',end:'bottom 20%',scrub:1,invalidateOnRefresh:true}});
+  gsap.fromTo('.wave-field',{autoAlpha:0},{autoAlpha:1,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.orb-stage',start:'center center',end:'bottom 35%',scrub:1}});
+  gsap.to('.wave-field img',{xPercent:2,yPercent:-2,scale:1.04,duration:5,ease:'sine.inOut',repeat:-1,yoyo:true});
+
+  gsap.from('#products .section-title',{autoAlpha:0,y:90,duration:1.1,scrollTrigger:{trigger:'#products',start:'top 78%',toggleActions:'play none none reverse'}});
+  gsap.from('.product-card',{autoAlpha:0,y:120,rotationY:8,duration:1.1,stagger:.18,ease:'power3.out',scrollTrigger:{trigger:'.product-grid',start:'top 78%',toggleActions:'play none none reverse'}});
+  gsap.utils.toArray('.token-row').forEach((row,i)=>gsap.from(row.children,{autoAlpha:0,x:(n)=>n?90:-90,duration:1.1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:row,start:'top 78%',toggleActions:'play none none reverse'}}));
+  gsap.from('#backers h2',{autoAlpha:0,y:65,duration:1,scrollTrigger:{trigger:'#backers',start:'top 82%'}});
+  gsap.to('.backer-track',{xPercent:-50,duration:28,ease:'sine.inOut',repeat:-1,yoyo:true});
+  gsap.utils.toArray('.decor-star').forEach((star,i)=>gsap.to(star,{rotation:i?180:-180,y:110,duration:7+i,repeat:-1,yoyo:true,ease:'sine.inOut'}));
+}

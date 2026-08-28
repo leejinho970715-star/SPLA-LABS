@@ -1,4 +1,4 @@
-gsap.registerPlugin(ScrollTrigger);
+if(typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined')gsap.registerPlugin(ScrollTrigger);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const header=document.querySelector('.site-header'),menu=document.querySelector('.menu-toggle');
 function setMenu(open){
@@ -28,7 +28,7 @@ function particleLogo(){
 }
 particleLogo();
 
-if(!reduced){
+if(!reduced&&typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined'){
   gsap.from('.hero-copy',{autoAlpha:0,y:50,duration:1.2,delay:.25,ease:'power3.out'});
   gsap.from('.site-header',{autoAlpha:0,y:-30,duration:1,delay:.1});
   gsap.from('.section-title h2',{autoAlpha:0,x:-90,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'#about',start:'top 76%'}});

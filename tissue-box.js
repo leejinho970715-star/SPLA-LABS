@@ -22,6 +22,8 @@ const runtimeStyle=document.createElement('style');runtimeStyle.textContent=`
 .flow-label{font-size:18px!important;line-height:1.2!important;padding:1px 9px!important}
 @media(max-width:760px){.sold-display{gap:30px!important;padding:0!important;margin-bottom:30px!important}.sold-label{font-size:22px!important}.counter{font-size:70px!important}.hero-copy .buy{margin:0 0 32px!important}.box-stage{transform:none}.box-object{width:min(390px,100%)!important}.chart-board{transform:scale(.72)!important;transform-origin:top left!important;width:820px!important;margin-left:0!important;margin-bottom:-120px!important}.tokenomics-ui{overflow-x:auto!important}}
 `;document.head.appendChild(runtimeStyle);
+const footerIconStyle=document.createElement('style');footerIconStyle.textContent='.social-row a{display:block;width:36px;height:36px;background:center/contain no-repeat;border:0;border-radius:0;font-size:0}.social-row a:nth-child(1){background-image:url("assets/social-instagram.svg")}.social-row a:nth-child(2){background-image:url("assets/social-linkedin.svg")}.social-row a:nth-child(3){background-image:url("assets/social-discord.svg")}.social-row a:nth-child(4){background-image:url("assets/social-github.svg")}.social-row a:nth-child(5){background-image:url("assets/social-x.svg")}.social-row a:nth-child(6){background-image:url("assets/social-telegram.svg")}.social-row a:hover{background-color:transparent;transform:translateY(-3px)}.tissue-footer,.tissue-footer .disclaimer p,.tissue-footer .copyright{font-size:16px!important;line-height:1.6}.tissue-footer .social-row{max-width:100%;flex-wrap:wrap}@media(max-width:760px){.tissue-footer{width:calc(100% - 36px);padding:44px 0 30px}.tissue-footer .footer-brand{width:min(280px,100%);height:auto}.tissue-footer .disclaimer p{font-size:16px!important}.diagram-scroll,.tokenomics-ui{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden}.diagram-scroll{scrollbar-width:thin}.chart-board{margin-left:0!important}.section-heading{font-size:clamp(24px,8vw,34px);line-height:1.15}.explore-intro{margin:0 auto 36px}.price-item{padding:22px 20px}}';document.head.appendChild(footerIconStyle);
+const footerTextStyle=document.createElement('style');footerTextStyle.textContent='.tissue-footer .disclaimer h2{font-size:16px!important}.sold-display{margin-bottom:70px!important}@media(max-width:760px){.sold-display{margin-bottom:70px!important}}';document.head.appendChild(footerTextStyle);
 const tokenChart=document.querySelector('.chart');
 if(tokenChart)tokenChart.style.background='conic-gradient(from 198deg,#fff 0 40%,#bbb 40% 60%,#777 60% 70%,#4a4a4a 70% 87%,#303030 87% 90%,#181818 90% 100%)';
 const chartTokenLogo=document.querySelector('.chart img');if(chartTokenLogo){chartTokenLogo.src='assets/token-wordmark.png';chartTokenLogo.alt='SPLA token'}
@@ -55,7 +57,7 @@ async function initTissueBox3D(){
 initTissueBox3D();
 
 const heroCounter=document.querySelector('.counter');
-if(heroCounter&&!reducedMotion){const sold={value:0};gsap.to(sold,{value:3007,duration:2.4,ease:'power3.out',delay:.25,onUpdate:()=>{heroCounter.textContent=String(Math.round(sold.value)).padStart(5,'0')}})}
+if(heroCounter&&!reducedMotion&&typeof gsap!=='undefined'){const sold={value:0};gsap.to(sold,{value:3007,duration:2.4,ease:'power3.out',delay:.25,onUpdate:()=>{heroCounter.textContent=String(Math.round(sold.value)).padStart(5,'0')}})}
 
 function countTo(element,duration=1.8){
   const source=element.dataset.value||element.textContent;
@@ -67,7 +69,7 @@ function countTo(element,duration=1.8){
   gsap.to(state,{value,duration,ease:'power2.out',onUpdate:()=>{const rounded=Math.round(state.value);element.textContent=prefix+(comma?rounded.toLocaleString('en-US'):rounded)+suffix}});
 }
 
-if(!reducedMotion){
+if(!reducedMotion&&typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined'){
   gsap.registerPlugin(ScrollTrigger);
   gsap.utils.toArray('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 82%'}}));
   gsap.utils.toArray('.diagram-lines path').forEach((path,index)=>{const length=path.getTotalLength();gsap.set(path,{strokeDasharray:length,strokeDashoffset:length});gsap.to(path,{strokeDashoffset:0,duration:1.15,delay:index*.12,ease:'power2.inOut',scrollTrigger:{trigger:'#explore',start:'top 62%',toggleActions:'play none none reverse'}})});

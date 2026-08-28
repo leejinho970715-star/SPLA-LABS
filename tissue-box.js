@@ -14,10 +14,12 @@ const runtimeStyle=document.createElement('style');runtimeStyle.textContent=`
 .chart-main{left:62px!important;top:182px!important}.team-percent{right:82px!important;top:75px!important}.sale-percent{right:35px!important;top:182px!important}.treasury-percent{right:58px!important;bottom:102px!important}.private-percent{left:226px!important;bottom:28px!important}.community-percent{left:110px!important;bottom:48px!important}
 .chart-percent{font-size:18px!important;font-weight:500!important}.chart-name,.chart-main{font-size:18px!important}.chart-main b{font-size:26px!important}
 .chart-name:before{display:none!important}.chart-leaders{position:absolute;z-index:0;inset:0;width:820px;height:560px;overflow:visible;pointer-events:none}.chart-leaders path{fill:none;stroke:#777;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.chart-board .chart,.chart-name{z-index:1}
+.chart-board .chart:after{border:1.5px solid #fff!important;box-shadow:0 0 14px rgba(255,255,255,.55),inset 0 0 10px rgba(255,255,255,.08)!important}.chart-board .chart img{z-index:4!important;width:62px!important;height:46px!important;object-fit:contain!important}
 @media(max-width:760px){.sold-display{padding:0!important;margin-bottom:52px!important}.sold-label{font-size:22px!important}.counter{font-size:70px!important}.hero-copy .buy{margin:0 0 32px!important}.box-stage{transform:none}.box-object{width:min(390px,100%)!important}.chart-board{transform:scale(.72)!important;transform-origin:top left!important;width:820px!important;margin-left:0!important;margin-bottom:-120px!important}.tokenomics-ui{overflow-x:auto!important}}
 `;document.head.appendChild(runtimeStyle);
 const tokenChart=document.querySelector('.chart');
 if(tokenChart)tokenChart.style.background='conic-gradient(from 198deg,#fff 0 40%,#bbb 40% 60%,#777 60% 70%,#4a4a4a 70% 87%,#303030 87% 90%,#181818 90% 100%)';
+const chartTokenLogo=document.querySelector('.chart img');if(chartTokenLogo){chartTokenLogo.src='assets/token-wordmark.png';chartTokenLogo.alt='SPLA token'}
 
 async function initTissueBox3D(){
   const canvas=document.querySelector('#tissue-box-3d'),fallback=document.querySelector('.box-fallback');

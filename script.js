@@ -53,6 +53,10 @@ if(!reduced){
 
 const todlMore=document.querySelector('#products .product-card footer a');
 if(todlMore){todlMore.href='https://splalabs.xyz/todl';todlMore.target='_blank';todlMore.rel='noopener noreferrer'}
+const torieMore=document.querySelectorAll('#products .product-card footer a')[1],comingModal=document.querySelector('.coming-modal'),comingClose=document.querySelector('.coming-close');
+function closeComing(){comingModal.hidden=true;document.body.classList.remove('modal-open');torieMore?.focus()}
+if(torieMore){torieMore.addEventListener('click',e=>{e.preventDefault();comingModal.hidden=false;document.body.classList.add('modal-open');comingClose.focus()})}
+comingClose?.addEventListener('click',closeComing);comingModal?.addEventListener('click',e=>{if(e.target===comingModal)closeComing()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&comingModal&&!comingModal.hidden)closeComing()});
 
 const legalCopy={
   privacy:{title:'Privacy Policy',body:'<h3>1. Information We Collect</h3><p>We may collect information you provide directly, technical information generated when you use our services, and wallet information required to provide blockchain-based features.</p><h3>2. How We Use Information</h3><p>We use information to operate, maintain, secure, and improve SPLA Labs products; respond to inquiries; prevent fraud; and comply with applicable law.</p><h3>3. Blockchain Data</h3><p>Transactions recorded on a public blockchain are permanent and may be visible to others. SPLA Labs cannot alter or delete data confirmed on a public blockchain.</p><h3>4. Sharing and Retention</h3><p>We do not sell personal information. We may share limited data with service providers, professional advisers, or authorities when legally required, and retain it only as long as necessary.</p><h3>5. Your Choices</h3><p>You may contact us to request access, correction, or deletion of eligible personal information. Some records may be retained where required by law or network integrity.</p><h3>6. Contact</h3><p>Questions about privacy may be sent to info@splalabs.com.</p>'},

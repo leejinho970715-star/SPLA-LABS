@@ -1,5 +1,8 @@
 if(typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined')gsap.registerPlugin(ScrollTrigger);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobileCardStyle=document.createElement('style');
+mobileCardStyle.textContent='@media(max-width:900px){.product-card footer a,.product-card:first-child footer a,.product-card:nth-child(2) footer a{margin-right:-24px!important}}';
+document.head.appendChild(mobileCardStyle);
 const header=document.querySelector('.site-header'),menu=document.querySelector('.menu-toggle');
 function setMenu(open){
   header.classList.toggle('open',open);

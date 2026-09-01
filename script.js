@@ -15,8 +15,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
 function particleLogo(){
   const canvas=document.querySelector('#logo-particles'),image=document.querySelector('#hero-mark-source'),ctx=canvas.getContext('2d'),parts=[],pointer={x:-9999,y:-9999};
+  let viewWidth=0,viewHeight=0,animationFrame=0,resizeFrame=0,inView=true;
   function build(){
-    const dpr=Math.min(devicePixelRatio,2),r=canvas.getBoundingClientRect();canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);parts.length=0;
+    const dpr=Math.min(devicePixelRatio,2),r=canvas.getBoundingClientRect();viewWidth=r.width;viewHeight=r.height;canvas.width=viewWidth*dpr;canvas.height=viewHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);parts.length=0;
     const w=Math.min(r.width*.5,820),h=w*.56,x0=r.width*.53-w/2,y0=Math.max(105,r.height*.09),s=document.createElement('canvas');s.width=320;s.height=180;
     const sc=s.getContext('2d'),nw=image.naturalWidth,nh=image.naturalHeight,scan=document.createElement('canvas');scan.width=480;scan.height=Math.round(480*nh/nw);
     const scanCtx=scan.getContext('2d');scanCtx.drawImage(image,0,0,scan.width,scan.height);const source=scanCtx.getImageData(0,0,scan.width,scan.height).data;
@@ -26,8 +27,13 @@ function particleLogo(){
     sc.drawImage(scan,cropX,cropY,cropW,cropH,0,0,s.width,s.height);const px=sc.getImageData(0,0,s.width,s.height).data;
     for(let y=0;y<s.height;y+=3)for(let x=0;x<s.width;x+=3){const i=(y*s.width+x)*4;if(px[i+3]>100&&px[i+1]>80){const ox=x0+x/s.width*w,oy=y0+y/s.height*h;parts.push({x:ox,y:oy,ox,oy,vx:0,vy:0,r:Math.random()*1.5+.7})}}
   }
-  function draw(t){const r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);parts.forEach((p,i)=>{const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy),radius=180;if(d<radius){const f=(radius-d)/radius;p.vx+=(dx/d||0)*f*3;p.vy+=(dy/d||0)*f*3}p.vx+=(p.ox-p.x)*.03;p.vy+=(p.oy-p.y)*.03+Math.sin(t*.002+i*.07)*.003;p.vx*=.88;p.vy*=.88;p.x+=p.vx;p.y+=p.vy;ctx.fillStyle=`rgba(0,190,235,${.68+Math.sin(t*.003+i)*.2})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}
-  canvas.onpointermove=e=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top};canvas.onpointerleave=()=>pointer.x=pointer.y=-9999;image.complete?build():image.onload=build;addEventListener('resize',build);requestAnimationFrame(draw);
+  function draw(t){animationFrame=0;if(!inView||document.hidden)return;ctx.clearRect(0,0,viewWidth,viewHeight);parts.forEach((p,i)=>{const dx=p.x-pointer.x,dy=p.y-pointer.y,distanceSquared=dx*dx+dy*dy,radius=180;if(distanceSquared<radius*radius){const d=Math.sqrt(distanceSquared),f=(radius-d)/radius;p.vx+=(dx/d||0)*f*3;p.vy+=(dy/d||0)*f*3}p.vx+=(p.ox-p.x)*.03;p.vy+=(p.oy-p.y)*.03+Math.sin(t*.002+i*.07)*.003;p.vx*=.88;p.vy*=.88;p.x+=p.vx;p.y+=p.vy;ctx.fillStyle=`rgba(0,190,235,${.68+Math.sin(t*.003+i)*.2})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});animationFrame=requestAnimationFrame(draw)}
+  function wake(){if(inView&&!document.hidden&&!animationFrame)animationFrame=requestAnimationFrame(draw)}
+  function setRunning(next){inView=next;if(!inView&&animationFrame){cancelAnimationFrame(animationFrame);animationFrame=0}else wake()}
+  canvas.onpointermove=e=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top};canvas.onpointerleave=()=>pointer.x=pointer.y=-9999;image.complete?build():image.onload=()=>{build();wake()};
+  addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{build();wake()})},{passive:true});
+  new IntersectionObserver(([entry])=>setRunning(entry.isIntersecting),{rootMargin:'80px'}).observe(canvas);
+  document.addEventListener('visibilitychange',()=>setRunning(inView));wake();
 }
 particleLogo();
 

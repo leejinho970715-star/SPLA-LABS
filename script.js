@@ -1,7 +1,7 @@
 if(typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined')gsap.registerPlugin(ScrollTrigger);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobileCardStyle=document.createElement('style');
-mobileCardStyle.textContent='.backer-item{overflow:hidden}.backer-item img{display:block;width:auto!important;height:auto!important;max-width:78%!important;max-height:52px!important;object-fit:contain!important;object-position:center!important}@media(max-width:900px){.backer-item img{max-width:72%!important;max-height:40px!important}.product-card footer a,.product-card:first-child footer a,.product-card:nth-child(2) footer a{margin-right:-24px!important}}';
+mobileCardStyle.textContent='.hero h1,.section-title h2,.about-row h3,.product-card h3,.token-row h2,.backers h2,.legal-panel h2,.coming-title-row h2{line-height:1.2!important}.backer-item{overflow:hidden}.backer-item img{display:block;width:auto!important;height:auto!important;max-width:78%!important;max-height:52px!important;object-fit:contain!important;object-position:center!important}@media(max-width:900px){.backer-item img{max-width:72%!important;max-height:40px!important}.product-card footer a,.product-card:first-child footer a,.product-card:nth-child(2) footer a{margin-right:-24px!important}}';
 document.head.appendChild(mobileCardStyle);
 const header=document.querySelector('.site-header'),menu=document.querySelector('.menu-toggle');
 function setMenu(open){

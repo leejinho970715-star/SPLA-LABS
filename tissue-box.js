@@ -7,8 +7,8 @@ const runtimeStyle=document.createElement('style');runtimeStyle.textContent=`
 .sold-display{display:flex!important;flex-direction:column!important;gap:30px!important;padding:0!important;margin-bottom:30px!important}.sold-display:before,.sold-display:after,.sold-label:after{display:none!important}.sold-label{padding:0!important}.counter{margin:0!important;line-height:1!important}.hero-copy .buy{width:230px!important;padding:14px 25px!important;margin:0 0 42px 0!important;border-radius:15px 0 15px 0!important;font-size:16px!important;line-height:1.4!important}
 .box-stage:before{content:"";position:absolute;inset:7% 0 3%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(214,220,224,.22) 0,rgba(145,154,160,.12) 36%,rgba(70,76,80,.05) 55%,transparent 73%);filter:blur(10px);pointer-events:none}
 .box-stage{transform:translateX(55px)}
-.box-object{width:min(520px,98%)!important;aspect-ratio:1;animation:none!important;filter:drop-shadow(0 0 18px rgba(170,240,255,.42)) drop-shadow(0 30px 34px #000)!important}
-#tissue-box-3d{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s;filter:drop-shadow(0 0 13px rgba(205,248,255,.38))}
+.box-object{width:min(520px,98%)!important;aspect-ratio:1;animation:none!important;filter:drop-shadow(0 0 18px rgba(170,240,255,.19)) drop-shadow(0 30px 34px #000)!important}
+#tissue-box-3d{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s;filter:drop-shadow(0 0 13px rgba(205,248,255,.15))}
 #tissue-box-3d.ready{opacity:1}.box-fallback[hidden]{display:none}
 .tokenomics-ui{display:block!important}.chart-board{width:min(820px,100%)!important;height:560px!important}.chart-board .chart{left:195px!important;top:40px!important;width:420px!important}
 .tissue-name{left:0!important;top:239px!important}.team-name{right:60px!important;top:55px!important}.sale-name{right:-49px!important;top:179px!important}.treasury-name{right:-11px!important;bottom:144px!important}.private-name{left:505px!important;bottom:29px!important}.community-name{left:55px!important;bottom:49px!important}
@@ -45,23 +45,98 @@ async function initTissueBox3D(){
   try{
     const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js');
     const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100),renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.45;camera.position.set(6.2,4.6,8.7);camera.lookAt(0,.25,0);
-    const group=new THREE.Group();group.scale.setScalar(.9);scene.add(group);
-    const bodyMat=new THREE.MeshPhysicalMaterial({color:0xc7cdd1,metalness:1,roughness:.22,clearcoat:1,clearcoatRoughness:.12,emissive:0x323b40,emissiveIntensity:.18});
-    const body=new THREE.Mesh(new THREE.BoxGeometry(3.6,3.15,3.6,5,5,5),bodyMat);body.position.y=-.2;group.add(body);
-    const edgeGeo=new THREE.EdgesGeometry(body.geometry,18),edgeMat=new THREE.LineBasicMaterial({color:0xeafcff,transparent:true,opacity:.95});const edges=new THREE.LineSegments(edgeGeo,edgeMat);edges.position.copy(body.position);group.add(edges);
-    const panelMat=new THREE.MeshPhysicalMaterial({color:0xa4aaae,metalness:1,roughness:.2,clearcoat:1,clearcoatRoughness:.12,emissive:0x354147,emissiveIntensity:.2});
-    [[0,-.18,1.825,2.55,2.15,.07],[0,-.18,-1.825,2.55,2.15,.07],[1.825,-.18,0,.07,2.15,2.55],[-1.825,-.18,0,.07,2.15,2.55]].forEach(([x,y,z,w,h,d])=>{const panel=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),panelMat);panel.position.set(x,y,z);group.add(panel);const outline=new THREE.LineSegments(new THREE.EdgesGeometry(panel.geometry),new THREE.LineBasicMaterial({color:0x8fe9f5,transparent:true,opacity:.42}));outline.position.copy(panel.position);group.add(outline)});
-    const railMat=new THREE.MeshPhysicalMaterial({color:0xf4f7f8,metalness:1,roughness:.08,clearcoat:1,emissive:0xa5ecf5,emissiveIntensity:.48});
-    [-1,1].forEach(x=>[-1,1].forEach(z=>{const rail=new THREE.Mesh(new THREE.BoxGeometry(.16,3.2,.16),railMat);rail.position.set(x*1.69,-.2,z*1.69);group.add(rail)}));
-    [-1.65,1.25].forEach(y=>{[-1,1].forEach(z=>{const bar=new THREE.Mesh(new THREE.BoxGeometry(3.42,.14,.14),railMat);bar.position.set(0,y,z*1.69);group.add(bar)});[-1,1].forEach(x=>{const bar=new THREE.Mesh(new THREE.BoxGeometry(.14,.14,3.42),railMat);bar.position.set(x*1.69,y,0);group.add(bar)})});
-    const top=new THREE.Mesh(new THREE.BoxGeometry(2.2,.18,1.1),new THREE.MeshPhysicalMaterial({color:0xe0e4e6,metalness:1,roughness:.12,clearcoat:1,emissive:0x4d6068,emissiveIntensity:.28}));top.position.y=1.47;group.add(top);group.add(new THREE.LineSegments(new THREE.EdgesGeometry(top.geometry),edgeMat).translateY(1.47));
-    const tissueMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.32,side:THREE.DoubleSide,emissive:0xffffff,emissiveIntensity:.06});
-    for(let i=0;i<7;i++){const shape=new THREE.Shape();shape.moveTo(-.18,0);shape.bezierCurveTo(-.55,.75,-.7,1.35,-.34,2.2);shape.bezierCurveTo(-.08,2.55,.16,2.46,.28,2.12);shape.bezierCurveTo(.5,1.28,.42,.62,.18,0);const tissue=new THREE.Mesh(new THREE.ShapeGeometry(shape,10),tissueMat);tissue.position.set(0,1.48,0);tissue.rotation.y=i*Math.PI/7;tissue.rotation.z=(i-3)*.035;group.add(tissue)}
-    const floorGlow=new THREE.PointLight(0xc8f7ff,28,11,2);floorGlow.position.set(0,-2.2,1);scene.add(floorGlow);const key=new THREE.PointLight(0xffffff,58,16,2);key.position.set(4,5,5);scene.add(key);const fill=new THREE.PointLight(0xdde9ee,34,14,2);fill.position.set(-4,3,4);scene.add(fill);const rim=new THREE.PointLight(0x77d9ee,34,14,2);rim.position.set(-5,1,-4);scene.add(rim);scene.add(new THREE.AmbientLight(0xaab5bd,2.4));
-    function resize(){const rect=canvas.getBoundingClientRect(),w=Math.max(1,Math.round(rect.width)),h=Math.max(1,Math.round(rect.height));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}resize();addEventListener('resize',resize,{passive:true});
-    fallback.hidden=true;canvas.classList.add('ready');const clock=new THREE.Clock();
-    function render(){const t=clock.getElapsedTime();group.rotation.y=reducedMotion?.55:t*.28;group.rotation.x=Math.sin(t*.7)*.045;group.position.y=Math.sin(t*.82)*.24;edgeMat.opacity=.68+Math.sin(t*1.45)*.26;floorGlow.intensity=25+Math.sin(t*1.25)*9;rim.intensity=31+Math.sin(t*1.05)*8;renderer.render(scene,camera);requestAnimationFrame(render)}render();
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    const group = new THREE.Group();
+    scene.add(group);
+    const graphite = new THREE.MeshStandardMaterial({color:0x192831,metalness:.55,roughness:.38});
+    const satin = new THREE.MeshStandardMaterial({color:0x96acb5,metalness:.67,roughness:.32});
+    const inset = new THREE.MeshStandardMaterial({color:0x050c13,roughness:.7});
+    const aqua = new THREE.MeshBasicMaterial({color:0x68e4ed});
+    function shell(w,h,d,r,y,material) {
+      const geo = new THREE.BoxGeometry(w,h,d,w<.2?6:32,Math.max(6,Math.ceil(h*10)),d<.2?6:30);
+      const p = geo.attributes.position, n = geo.attributes.normal;
+      const half = new THREE.Vector3(w/2-r,h/2-r,d/2-r);
+      const low = half.clone().negate(), v = new THREE.Vector3(), core = new THREE.Vector3();
+      for(let k=0;k<p.count;k++){
+        v.fromBufferAttribute(p,k);
+        core.copy(v).clamp(low,half);
+        v.sub(core).normalize();
+        n.setXYZ(k,v.x,v.y,v.z);
+        v.multiplyScalar(r).add(core);
+        p.setXYZ(k,v.x,v.y,v.z);
+      }
+      const mesh = new THREE.Mesh(geo,material);
+      mesh.position.y=y;
+      group.add(mesh);
+      return mesh;
+    }
+    shell(3.68,.23,3.04,.105,-1.38,inset);
+    shell(3.92,2.18,3.28,.24,-.25,graphite);
+    shell(3.83,.16,3.19,.076,.84,inset);
+    shell(3.86,.043,3.22,.02,.85,aqua);
+    shell(3.94,.36,3.3,.17,1.08,satin);
+    shell(2.62,.09,.69,.044,1.262,graphite);
+    shell(2.4,.035,.47,.017,1.3,inset);
+    // Raised diagonal marks on both faces and a ribbed grip on each end.
+    for(const side of [-1,1]){
+      for(let j=-1;j<=1;j++){
+        const mark=shell(.135,j===0?.86:.52,.035,.017,-.18, j===0?aqua:satin);
+        mark.position.set(.252*j*side,-.18,side*1.64);
+        mark.rotation.z=-side*.69;
+      }
+      for(let j=-8;j<=8;j++){
+        const rib=shell(.038,1.43,.052,.018,-.25,graphite);
+        rib.position.set(side*1.96,-.25,j*.148);
+      }
+    }
+    // Flared, pleated sheets with separate curved hems.
+    const paper = new THREE.MeshStandardMaterial({color:0xfffdfa,roughness:.96,side:THREE.DoubleSide});
+    for(const side of [-1,1]){
+      const sheet=new THREE.PlaneGeometry(2,1,80,40);
+      const p=sheet.attributes.position;
+      for(let k=0;k<p.count;k++){
+        const u=p.getX(k), t=p.getY(k)+.5;
+        const fold=Math.sin(11*u+side*.8+1.3*t);
+        const x=u*(.72+.76*t*t)+side*.27*t*t;
+        const y=1.29+t*(1.68+side*.14+.18*Math.sin(4*u+side)+.09*fold)+.22*Math.sin(Math.PI*t)-.21*u*u*t;
+        const z=side*(.075+.54*t*t)+(.047+.134*t)*fold+.12*t*Math.cos(5*u);
+        p.setXYZ(k,x,y,z);
+      }
+      sheet.computeVertexNormals();
+      group.add(new THREE.Mesh(sheet,paper));
+    }
+    scene.add(new THREE.HemisphereLight(0xffffff,0x617488,1.45));
+    function light(color,power,x,y,z){
+      const lamp=new THREE.DirectionalLight(color,power);
+      lamp.position.set(x,y,z);
+      scene.add(lamp);
+    }
+    light(0xfff7ec,1.8,4,6,3);
+    light(0x76e8ff,2.6,-4,2,-3);
+    light(0xbcd6ff,.55,-3,1,4);
+    renderer.toneMappingExposure=1.05;
+    camera.position.set(0,4.35,11.7);
+    camera.lookAt(0,.72,0);
+    function resize(){
+      const w=Math.max(1,canvas.clientWidth), h=Math.max(1,canvas.clientHeight);
+      renderer.setSize(w,h,false);
+      camera.aspect=w/h;
+      camera.zoom=Math.min(1,w/h);
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+    const clock=new THREE.Clock();
+    function render(){
+      const t=reducedMotion?0:clock.getElapsedTime();
+      group.rotation.y=-.55+t*.22;
+      group.position.y=.08*Math.sin(t*.84);
+      renderer.render(scene,camera);
+      if(!reducedMotion)requestAnimationFrame(render);
+    }
+    render();
+    fallback.hidden=true;
+    canvas.classList.add('ready');
   }catch(error){canvas.hidden=true;fallback.hidden=false}
 }
 initTissueBox3D();

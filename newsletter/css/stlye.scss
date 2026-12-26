@@ -1,0 +1,377 @@
+@charset "utf-8";
+
+$mobile: 'screen and (max-width:350px)';
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+html,body{
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background-color: #222;
+  //전체를 감싸는 컨테이너
+  >#wrap{
+   max-width: 630px;
+   width: 100%;
+   height: auto;
+   margin: 0 auto;
+   background-color: #000;
+   //헤더 영역
+  >header{
+    max-width: 630px;
+    width: 100%;
+    margin: 0 auto;
+    height: 60px;
+    border-bottom: 1px solid gray;
+    @media #{$mobile} {
+         width: 95%;
+      }
+    >div{
+        max-width: 600px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+     >p{
+      color:#fff;
+      font-size: 16px; 
+      font-weight: 500; 
+      padding-top: 20px;
+      >a{
+      display: block;
+      color:#fff;
+      font-size: 16px; 
+      font-weight: 500; 
+      @media #{$mobile} {
+         font-size: 12px;
+      }
+      }//end of a
+      @media #{$mobile} {
+         font-size: 12px;
+      }
+     }//end of p
+    >a{
+        display: block;
+      >img{ 
+        display: block;
+        margin: 20px auto;
+        width: 50%;
+        @media #{$mobile} {
+         width: 80%;
+      }
+      } //end of img
+    }//end of a
+    >p{
+      color:#fff;
+      font-size: 16px;
+      font-weight: 500;
+      padding-top: 20px;
+      @media #{$mobile} {
+         font-size: 12px;
+      }
+    }//end of p
+
+    }//end of div
+  }//end of header
+
+  >h2{
+      max-width: 580px;
+      color:#fff;
+      font-size: 22px;
+      line-height: 33px;
+      margin: 20px auto;
+      @media #{$mobile} {
+         text-align: center;
+      }
+     }//end of h2
+     
+  //비주얼 영역
+  >.main_visual{
+    max-width: 630px;
+    width: 100%;
+    margin: 50px auto;
+    >img{
+     width: 50%;
+     display: block;
+     margin: 0 auto;
+    }//end of img
+  }//end of .main_visual
+
+  //섹션_1 페이지
+  >.section_1{
+     max-width: 630px;
+     width: 100%;
+     margin: 0 auto;
+@media #{$mobile} {
+         width: 80%;
+      }
+
+     >h3{
+       max-width: 580px;
+       color:#fff;
+       font-size: 20px;
+       line-height: 28px;
+       margin: 20px auto; 
+        @media #{$mobile} {
+         text-align: center;
+      }
+     }//end of h3
+
+     //섹션 내부 사진
+     >img{
+       display: block;
+       margin: 0 auto;
+       max-width: 590px;
+       width: 100%;
+       border: 1px solid gray;
+     }//end of img
+     >span{
+       display: block;
+       margin: 10px auto;
+       color:gray;
+       text-align: center;
+     }//end of span
+
+     //섹션 내용
+     >p{
+      max-width: 590px;
+      width: 100%;
+      margin: 20px auto;
+      font-size: 17px;
+      line-height: 25px;
+      color:#ccc;
+      @media #{$mobile} {
+         text-align: center;
+      }
+    }//end of p
+  }//end of .section_1
+
+  //섹션_2 페이지
+   >.section_2{
+     max-width: 630px;
+     width: 100%;
+     margin: 0 auto;
+      @media #{$mobile} {
+         width: 80%;
+      }
+     //섹션 헤더
+      >h3{
+       max-width: 580px;
+       color:#fff;
+       font-size: 20px;
+       line-height: 28px;
+       margin: 20px auto; 
+      @media #{$mobile} {
+         text-align: center;
+      }
+     }//end of h3
+
+     //섹션 내부 사진
+     >img{
+       display: block;
+       margin: 0 auto;
+       max-width: 590px;
+       width: 100%;
+       border: 1px solid gray;
+     }//end of img
+     >span{
+       display: block;
+       margin: 10px auto;
+       color:gray;
+       text-align: center;
+     }//end of span
+
+     //섹션 내용
+     >p{
+      max-width: 590px;
+      width: 100%;
+      margin: 20px auto;
+      font-size: 17px;
+      line-height: 25px;
+      color:#ccc;
+      @media #{$mobile} {
+         text-align: center;
+      }
+      >span{
+         display: block;
+         color:#2AC2DF;
+         font-weight: 800;
+      }//end of span
+    }//end of p
+  }//end of .section_2
+
+  //섹션_3 페이지
+  >.section_3{
+     max-width: 630px;
+     width: 100%;
+     margin: 0 auto;
+     @media #{$mobile} {
+         width: 80%;
+      }
+     //섹션 헤더
+      >h3{
+       max-width: 580px;
+       color:#fff;
+       font-size: 20px;
+       line-height: 28px;
+       margin: 20px auto; 
+      @media #{$mobile} {
+         text-align: center;
+      }
+     }//end of h2
+
+     //섹션 내부 사진
+     >img{
+       display: block;
+       margin: 0 auto;
+       max-width: 590px;
+       width: 100%;
+       border: 1px solid gray;
+     }//end of img
+     >span{
+       display: block;
+       margin: 10px auto;
+       color:gray;
+       text-align: center;
+     }//end of span
+
+     //섹션 내용
+     >p{
+      max-width: 590px;
+      width: 100%;
+      margin: 20px auto;
+      font-size: 17px;
+      line-height: 25px;
+      color:#ccc;
+      @media #{$mobile} {
+         text-align: center;
+      }
+      >span{
+        display: block;
+        color:#2AC2DF;
+        font-weight: 800;
+      }//end of span
+    }//end of p
+
+    //플레이 영역
+    >article{
+        max-width: 590px;
+        width: 100%;
+        margin: 0 auto;
+        padding-bottom: 30px;
+        height: auto;
+        background-color: #000;
+        //플레이 제목
+      >h2{
+         font-size: 22px;
+         color:#fff;
+         text-align: center;
+         padding-top: 30px;
+      }//end of p
+      
+      //플레이 이미지
+      >img{
+         display: block;
+         max-width: 550px;
+         width: 100%;
+         margin: 0 auto;
+      }//end of img
+
+      //플레이 버튼
+      >div{
+        max-width: 350px;
+        width: 100%;
+        margin: 0px auto;
+        margin-top: 30px;
+        @media #{$mobile} {
+         max-width: 135px;
+      }
+          >button{
+            border: none;
+            background: none;
+            margin-left: 20px;
+            @media #{$mobile} {
+         margin-left: 0;
+         margin-top: 20px;
+      }
+                >a{
+                  display: block;
+                    >img{
+                          display: block;
+                          width: 100%;
+                          margin: 0 auto;
+                    }//end of img
+                }//end of a
+          }//end of button
+      }//end of div
+    }//end of article
+  }//end of .section_3
+
+  //라인(선)
+  >img{
+     max-width: 590px;
+     width: 100%;
+     display: block;
+     margin: 0 auto;
+     padding-bottom: 20px;
+     color:gray;
+  }//end of img
+
+  //푸터 영역
+  >footer{
+   max-width: 630px;
+   width: 100%;
+   margin: 0 auto;
+   padding-bottom: 10px;
+@media #{$mobile} {
+        width: 80%;
+      }
+   //SNS버튼 영역
+   >div.sns{
+    max-width: 347px;
+    width: 100%;
+    padding-top: 10px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+     >a{
+       >img{
+           width: 30px;
+           height: 30px;
+           display: block;
+       }//end of img
+     }//end of a
+   }//end of sns
+
+   //푸터 버튼
+   >div.btn{
+    max-width: 400px;
+    width: 100%;
+    margin: 30px auto;
+    display: flex;
+    justify-content: space-around;
+    >a{
+      >img{
+         max-width: 200px;
+         width: 100%;
+         height: 35px;
+         display: block;
+         margin: 0 auto;
+         @media #{$mobile} {
+         width: 90%;
+         height: 25px;
+      }
+      }//end of img
+   }//end of a
+   }//end of div.btn
+
+   //푸터 이미지
+   >img{
+     display: block;
+     max-width: 630px;
+     width: 100%;
+     margin: 0 auto;
+   }//end of img
+  }//end of footer
+}//end of #wrap
+
+}//end of body
